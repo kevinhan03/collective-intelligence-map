@@ -1,4 +1,5 @@
 "use client";
+import { analyticsControl } from "@/lib/analytics-controls";
 import {
   useCallback,
   useEffect,
@@ -212,6 +213,7 @@ export function PlaceDetail({
       <Link
         href={loginHref}
         className="detail-icon-action"
+        {...analyticsControl("place-save", place.map_id, place)}
         aria-label={t("place.signInToSavePlaces")}
       >
         <Bookmark size={21} />
@@ -219,6 +221,7 @@ export function PlaceDetail({
     ) : (
       <button
         type="button"
+        {...analyticsControl("place-save", place.map_id, place)}
         className="detail-icon-action detail-save-action"
         aria-label={
           savedValue
@@ -247,6 +250,7 @@ export function PlaceDetail({
       <aside
         aria-label={t("place.details", { name: place.name })}
         className="place-detail-panel"
+        {...analyticsControl("place-detail", place.map_id, place)}
         data-mode={mode}
       >
         {mode === "detail" && (
@@ -289,6 +293,7 @@ export function PlaceDetail({
             <button
               type="button"
               className="detail-icon-action"
+              {...analyticsControl("place-detail-close", place.map_id, place)}
               aria-label={t("place.closePlaceDetails")}
               onClick={closeSelection}
             >

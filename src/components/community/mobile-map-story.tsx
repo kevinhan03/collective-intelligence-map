@@ -1,4 +1,5 @@
 "use client";
+import { analyticsControl } from "@/lib/analytics-controls";
 import { useRef } from "react";
 import { canRegisterPlaces } from "@/domain/place-registration";
 import Link from "@/i18n/link";
@@ -109,6 +110,7 @@ export function MobileMapStory({
             !engagement.ready ||
             engagement.isPending("save_map", map.id)
           }
+          {...analyticsControl("map-save", map.id)}
           onClick={() => void engagement.toggle("save_map", map.id)}
         >
           <span className={styles.saveVisual}>

@@ -1160,5 +1160,8 @@
   "admin.changedMaps": "{count} maps changed",
   "admin.changedMaps_one": "{count} map changed",
   "admin.creatorMapReports": "Creator map reports {count}",
-  "admin.monthlyUsage": "This month: {count} calls · est. ${cost}"
+  "admin.monthlyUsage": "This month: {count} calls · est. ${cost}",
+  "meta.ogImageAlt": "Ting map — Maps where taste brings people together",
+  "legal.analyticsUsage": "We use Vercel Analytics, PostHog and Microsoft Clarity to understand visits and usage on public pages. We analyze usage events such as page views, device information, button and link clicks on public pages, switching between map and list, opening place details, and completed saves and proposals. Public map and place identifiers are included, but place names and proposal content are not sent. PostHog uses a browser session identifier that is not linked to your account. Clarity records clicks, scrolling and masked screens without storing cookies. Private screens such as sign-in, admin and personal saves are not collected, and search terms, email addresses, verification codes and form input are never attached to analytics events. See the privacy notices of",
+  "legal.analyticsPrivacyLinksSuffix": "."
 }

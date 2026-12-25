@@ -1,4 +1,5 @@
 "use client";
+import { queueProposalCompleted } from "@/lib/product-analytics";
 import Link from "@/i18n/link";
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -860,6 +861,8 @@ export function ProposalForm({
                     : {}),
                 },
               );
+              if (!creator && result.created)
+                queueProposalCompleted(map.id, map.slug);
               form.reset();
               resetProposal();
               router.replace(

@@ -19,6 +19,7 @@ import {
   siteName,
   siteTitle,
   siteDescription,
+  ogImage,
 } from "@/lib/seo";
 const suit = localFont({
   src: "../../../node_modules/@sun-typeface/suit/fonts/variable/woff2/SUIT-Variable.woff2",
@@ -66,7 +67,14 @@ export async function generateMetadata({
       title,
       description,
       siteName: korean ? siteName : "Ting map",
-      images: ["/glass-neighborhood-og.jpg"],
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: t("meta.ogImageAlt"),
+        },
+      ],
       locale: korean ? "ko_KR" : "en_US",
       type: "website",
     },
@@ -74,7 +82,14 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/glass-neighborhood-og.jpg"],
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: t("meta.ogImageAlt"),
+        },
+      ],
     },
   };
 }

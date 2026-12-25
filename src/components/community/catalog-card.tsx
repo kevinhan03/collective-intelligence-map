@@ -1,4 +1,5 @@
 "use client";
+import { analyticsControl } from "@/lib/analytics-controls";
 import Link from "@/i18n/link";
 import { Bookmark, Flame } from "lucide-react";
 import type { CatalogMap } from "@/domain/map-catalog";
@@ -32,6 +33,7 @@ function Reaction({
   );
   return (
     <button
+      {...analyticsControl(action === "hype" ? "map-hype" : "map-save", map.id)}
       type="button"
       className={action === "hype" ? styles.hype : styles.bookmark}
       aria-label={label}
@@ -94,6 +96,7 @@ export function CatalogCard({
       data-slug={map.slug}
     >
       <Link
+        {...analyticsControl("map-open", map.id)}
         href={`/maps/${map.slug}`}
         prefetch={false}
         onClick={(event) => {

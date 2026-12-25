@@ -1,3 +1,9 @@
+import {
+  mapShareImage,
+  mapShareTitle,
+  shareCardTitle,
+  SHARE_CARD_SIZE,
+} from "@/domain/share-card";
 import { Suspense } from "react";
 import Link from "@/i18n/link";
 import { ProposalNotice } from "@/components/community/proposal-notice";
@@ -19,7 +25,7 @@ import {
 import { configured } from "@/lib/supabase/server";
 import { CommunityExplorer } from "@/components/community/community-explorer";
 import { mapSearchTitle } from "@/domain/seo";
-import { noIndex, ogImage } from "@/lib/seo";
+import { noIndex } from "@/lib/seo";
 import { getLocale, getTranslator } from "@/i18n/server";
 import { localeAlternates } from "@/i18n/metadata";
 import { localizePath } from "@/i18n/config";
@@ -126,22 +132,25 @@ export async function generateMetadata({
     getLocale(),
   ]);
   if (!map) return { title: t("meta.mapNotFound"), robots: noIndex };
-  const images =
-    map.kind === "creator" && map.cover_path
-      ? [`/maps/${map.slug}/cover`]
-      : [ogImage];
+  const images = [
+    {
+      url: mapShareImage(map),
+      ...SHARE_CARD_SIZE,
+      alt: `${shareCardTitle(map)} · Ting map`,
+    },
+  ];
   return {
     title: mapSearchTitle(map),
     description: map.description,
     alternates: localeAlternates(`/maps/${map.slug}`, lang),
     openGraph: {
-      title: mapSearchTitle(map),
+      title: mapShareTitle(map),
       description: map.description,
       url: localizePath(`/maps/${map.slug}`, lang),
       images,
     },
     twitter: {
-      title: mapSearchTitle(map),
+      title: mapShareTitle(map),
       description: map.description,
       images,
     },

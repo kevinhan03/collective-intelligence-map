@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { trackCommunityEvent } from "@/lib/community-analytics";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { useMobile } from "@/hooks/use-mobile";
 import { loginHref } from "@/domain/login-return";
 import type { ThemeMap } from "@/domain/types";

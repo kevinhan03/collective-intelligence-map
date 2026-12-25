@@ -299,16 +299,16 @@ test("discover community, filter venues, open context and protect participation"
   expect(external).toEqual([]);
   expect(errors).toEqual([]);
 });
-test("proposal and Google login honestly report unavailable connections", async ({
+test("overseas proposals stay restricted and unavailable Google login stays disabled", async ({
   page,
 }) => {
   await page.goto("/maps/tokyo-fashion/submit");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "장소 제안",
+    "아직 이곳에는 지도가 없어요.",
   );
   await expect(
     page.getByRole("textbox", { name: "제안할 장소 검색" }),
-  ).toBeDisabled();
+  ).toHaveCount(0);
   await page.goto("/saved");
   await expect(page).toHaveURL(/login/);
   await expect(
@@ -388,7 +388,7 @@ test("mobile view switching preserves scroll position and detail returns focus",
   const mapInfo = page.getByRole("dialog", { name: "도쿄 패션 스토어" });
   await expect(mapInfo).toBeVisible();
   await expect(mapInfo.getByText("커뮤니티 규칙 보기")).toBeVisible();
-  await expect(mapInfo.getByRole("link", { name: "장소 제안" })).toBeVisible();
+  await expect(mapInfo.getByRole("link", { name: "장소 제안" })).toHaveCount(0);
   await page.getByRole("button", { name: "지도 정보 닫기" }).click();
   await expect(mapInfo).toBeHidden();
   await page
@@ -736,9 +736,9 @@ test("mobile map load failure keeps list navigation available", async ({
   await page.route("**/chunks/*.js", async (route) => {
     const response = await route.fetch();
     const body = await response.text();
-    // Production minifies function names; this accessible label remains in
-    // the lazy map renderer and lets us fail its real network request.
-    if (body.includes("가상 장소 지도 미리보기")) {
+    // Production minifies function names; this class name remains in the
+    // lazy map renderer and lets us fail its real network request.
+    if (body.includes("map-street")) {
       blockedMapChunk = true;
       await route.abort();
     } else await route.fulfill({ response });

@@ -289,7 +289,7 @@ test("mobile map actions fit inside the preview card and remain available in lis
     await expect(
       card.getByRole("button", { name: "목록 보기", exact: true }),
     ).toBeVisible();
-    await expect(page.locator(".mobile-propose-floating")).toBeVisible();
+    await expect(page.locator(".mobile-propose-floating")).toBeHidden();
     await expect(card).not.toContainText("가까운 역");
     const bounds = await card.boundingBox();
     expect(bounds!.x).toBeGreaterThanOrEqual(0);
@@ -325,17 +325,6 @@ test("mobile map actions fit inside the preview card and remain available in lis
       closeBounds.x,
     );
     expect(Math.abs(savedBounds.y - closeBounds.y)).toBeLessThan(2);
-    const menuBounds = (await page
-      .getByRole("button", { name: "메뉴 열기", exact: true })
-      .boundingBox())!;
-    const proposalBounds = (await page
-      .locator(".mobile-propose-floating")
-      .boundingBox())!;
-    expect(proposalBounds.x + proposalBounds.width / 2).toBe(
-      menuBounds.x + menuBounds.width / 2,
-    );
-    expect(proposalBounds.y).toBeGreaterThan(menuBounds.y + menuBounds.height);
-    await expect(page.locator(".mobile-propose-floating")).toHaveText("");
     await expect(
       page.getByRole("button", { name: "내 위치", exact: true }),
     ).toHaveCSS("background-color", "rgb(32, 39, 49)");
@@ -362,7 +351,7 @@ test("mobile map actions fit inside the preview card and remain available in lis
       await page.screenshot({
         path: "artifacts/mobile-centered-toggle-list.png",
       });
-    await expect(page.locator(".mobile-propose-floating")).toBeVisible();
+    await expect(page.locator(".mobile-propose-floating")).toBeHidden();
     await page.getByRole("button", { name: "지도 보기", exact: true }).click();
     await expect(card).toBeVisible();
     await card

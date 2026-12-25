@@ -164,12 +164,11 @@ for (const [path, title] of [
   ["/login", "로그인"],
   ["/privacy", "개인정보처리방침"],
   ["/terms", "이용약관"],
-  [`/maps/${demoMap.slug}/submit`, "장소 제안"],
 ]) {
   test(`${path} has a distinct browser title`, async ({ page }) => {
     await page.goto(path);
     await expect(page).toHaveTitle(`${title} · 팅맵 (Ting map)`);
-    if (path === "/login" || path.endsWith("/submit")) {
+    if (path === "/login") {
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         "content",
         "noindex, follow",
@@ -177,6 +176,36 @@ for (const [path, title] of [
     }
   });
 }
+
+test("restricted overseas submission pages stay unavailable and unindexed", async ({
+  page,
+}) => {
+  for (const prefix of ["", "/en"]) {
+    await page.goto(`${prefix}/maps/${demoMap.slug}/submit`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      prefix ? "There's no map here yet." : "아직 이곳에는 지도가 없어요.",
+    );
+    await expect(
+      page.getByRole("textbox", {
+        name: /제안할 장소 검색|Search for a place/,
+      }),
+    ).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute(
+      "content",
+      /noindex/,
+    );
+    const directives = await page
+      .locator('meta[name="robots"]')
+      .evaluateAll((elements) =>
+        elements.flatMap((element) =>
+          (element.getAttribute("content") ?? "")
+            .split(",")
+            .map((value) => value.trim()),
+        ),
+      );
+    expect(directives).not.toContain("index");
+  }
+});
 
 test("public map keeps its title, description, canonical and sharing metadata", async ({
   page,

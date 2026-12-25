@@ -24,6 +24,24 @@ export default async function Privacy() {
         </a>
         {t("legal.mapProvidersMayReceiveConnection")}
       </p>
+      <p className="text-sm leading-7">
+        {t("legal.analyticsUsage")}{" "}
+        <a className="underline" href="https://vercel.com/legal/privacy-policy">
+          Vercel
+        </a>
+        ,{" "}
+        <a className="underline" href="https://posthog.com/privacy">
+          PostHog
+        </a>
+        ,{" "}
+        <a
+          className="underline"
+          href="https://privacy.microsoft.com/privacystatement"
+        >
+          Microsoft
+        </a>
+        {t("legal.analyticsPrivacyLinksSuffix")}
+      </p>
       <p className="rounded border p-4 text-sm text-muted-foreground">
         {t("legal.beforePublicLaunchTheData")}
       </p>

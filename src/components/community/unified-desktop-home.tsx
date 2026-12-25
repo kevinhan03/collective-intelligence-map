@@ -1,5 +1,6 @@
 "use client";
 
+import { analyticsControl } from "@/lib/analytics-controls";
 import Link from "@/i18n/link";
 import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -361,6 +362,7 @@ export function UnifiedDesktopHome({
                 data-slug={map.slug}
               >
                 <Link
+                  {...analyticsControl("map-open", map.id)}
                   href={`/maps/${map.slug}`}
                   prefetch={false}
                   onClick={(event) => {
@@ -465,6 +467,7 @@ export function UnifiedDesktopHome({
                       !engagement.ready ||
                       engagement.isPending("save_map", map.id)
                     }
+                    {...analyticsControl("map-save", map.id)}
                     onClick={() => void engagement.toggle("save_map", map.id)}
                   >
                     <span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { canRegisterPlaces } from "@/domain/place-registration";
+import { analyticsControl } from "@/lib/analytics-controls";
 import Link from "@/i18n/link";
 import { useRouter } from "@/i18n/navigation";
 import { useRef, useState } from "react";
@@ -262,6 +263,7 @@ export function DesktopDiscovery({
                     명
                   </p>
                   <Link
+                    {...analyticsControl("map-open", map.id)}
                     href={`/maps/${map.slug}`}
                     prefetch={false}
                     className="inline-flex min-h-9 items-center gap-1.5 text-sm font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -308,6 +310,7 @@ export function DesktopDiscovery({
                     !engagement.ready ||
                     engagement.isPending("save_map", map.id)
                   }
+                  {...analyticsControl("map-save", map.id)}
                   onClick={() => void engagement.toggle("save_map", map.id)}
                 >
                   <Bookmark
